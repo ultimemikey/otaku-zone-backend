@@ -3,6 +3,7 @@ node_modules/
 
 # Build output
 dist/
+*.tsbuildinfo
 
 # Environment
 .env
@@ -17,3 +18,4 @@ npm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+.vercel
