@@ -3,7 +3,8 @@ services:
     name: otakuzone-backend
     env: node
     plan: free
-    buildCommand: npm install && npm run build && npx prisma generate && npx prisma migrate deploy
+    buildCommand: npm install && npm run build && npx prisma generate
+    preDeployCommand: npx prisma migrate deploy
     startCommand: npm run start:prod
     envVars:
       - key: DATABASE_URL

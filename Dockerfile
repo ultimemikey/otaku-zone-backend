@@ -11,7 +11,6 @@ RUN npx prisma generate
 COPY . .
 
 RUN npm run build
-RUN npx prisma migrate deploy
 
 EXPOSE 3000
 
