@@ -25,6 +25,14 @@ export class UsersController {
     private readonly uploadService: UploadService,
   ) {}
 
+  @Get('search')
+  async searchUsers(
+    @Query('q') q: string,
+    @CurrentUser() user: any,
+  ) {
+    return this.usersService.search(q, user.id);
+  }
+
   @Get('me')
   async getMe(@CurrentUser() user: any) {
     return this.usersService.findById(user.id);
@@ -33,14 +41,6 @@ export class UsersController {
   @Get(':id')
   async getUser(@Param('id') id: string) {
     return this.usersService.findById(id);
-  }
-
-  @Get('search')
-  async searchUsers(
-    @Query('q') q: string,
-    @CurrentUser() user: any,
-  ) {
-    return this.usersService.search(q, user.id);
   }
 
   @Patch('me')
