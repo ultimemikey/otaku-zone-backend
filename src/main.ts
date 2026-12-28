@@ -16,8 +16,28 @@ async function bootstrap() {
 
   app.setGlobalPrefix(appConfig.apiPrefix);
 
+  const configuredOrigin = appConfig.corsOrigin;
+
+  const isAllowedOrigin = (origin: string | undefined): boolean => {
+    if (!origin) return false;
+    if (origin === configuredOrigin) return true;
+    // Autoriser les déploiements Vercel du frontend (preview et production)
+    try {
+      const url = new URL(origin);
+      return url.hostname.endsWith('.vercel.app');
+    } catch {
+      return false;
+    }
+  };
+
   app.enableCors({
-    origin: appConfig.corsOrigin,
+    origin: (_origin: string | undefined, callback: any) => {
+      if (!_origin || isAllowedOrigin(_origin)) {
+        callback(null, _origin ?? configuredOrigin);
+      } else {
+        callback(new Error(`Not allowed by CORS: ${_origin}`));
+      }
+    },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],

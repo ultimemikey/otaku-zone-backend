@@ -17,7 +17,7 @@ export class SecurityMiddleware {
         styleSrc: ["'self'", "'unsafe-inline'"],
         scriptSrc: ["'self'"],
         imgSrc: ["'self'", 'data:', 'https:'],
-        connectSrc: ["'self'", appConfig.corsOrigin],
+        connectSrc: ["'self'", 'https:', appConfig.corsOrigin],
       },
     }));
     app.use(helmet.referrerPolicy({ policy: 'strict-origin-when-cross-origin' }));
